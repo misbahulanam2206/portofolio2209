@@ -60,42 +60,165 @@
             letter-spacing: 0.02em;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0%;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2563eb, #f97316);
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white min-h-screen relative overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white min-h-screen relative overflow-x-hidden pb-24 md:pb-0">
 
     <!-- Efek Cahaya / Ambient Gradient Cerah -->
     <div class="fixed -top-40 -left-40 w-[600px] h-[600px] bg-sky-200/50 rounded-full blur-[140px] pointer-events-none z-0"></div>
     <div class="fixed top-1/3 -right-40 w-[500px] h-[500px] bg-amber-200/50 rounded-full blur-[140px] pointer-events-none z-0"></div>
     <div class="fixed -bottom-40 left-1/3 w-[550px] h-[550px] bg-blue-100/60 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-    <!-- NAVIGASI -->
-    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-blue-100/80 shadow-sm">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- NAVIGASI UTAMA (MODE LAPTOP & HP) -->
+    <nav id="top-nav" class="fixed top-0 left-0 w-full z-50 glass-card border-b border-blue-100/90 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
 
-            <a href="#" class="font-serif text-2xl font-bold tracking-tight text-slate-900">
-                Misbah<span class="text-orange-500">-</span>developer
+            <!-- Brand Logo -->
+            <a href="#" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-1 shrink-0">
+                <span>Misbah<span class="text-orange-500">-</span>developer</span>
             </a>
 
-            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-                <a href="about.html" class="hover:text-brand-600 transition">Tentang</a>
-                <a href="Porprov.html" class="hover:text-brand-600 transition">IT Event Basket</a>
-                <a href="keahlian.html" class="hover:text-brand-600 transition">Keahlian</a>
-                <a href="project.html" class="hover:text-brand-600 transition">Proyek</a>
-                <a href="kontak.html" class="hover:text-brand-600 transition">Kontak</a>
+            <!-- MODE LAPTOP / DESKTOP MENU -->
+            <div class="hidden md:flex items-center bg-slate-100/80 border border-slate-200/70 rounded-full px-2 py-1.5 gap-1">
+                <a href="#tentang" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
+                    Tentang
+                </a>
+                <a href="#pengalaman-basket" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-basketball text-orange-500 text-xs"></i>
+                    <span>IT Event Basket</span>
+                </a>
+                <a href="#keahlian" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
+                    Keahlian
+                </a>
+                <a href="#proyek" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
+                    Proyek
+                </a>
+                <a href="kontak.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
+                    Kontak
+                </a>
             </div>
 
-            <a href="mailto:misbahulanamsidiq5@gmail.com"
-               class="text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-full transition shadow-lg shadow-brand-600/20 flex items-center gap-2">
-                <i class="fa-solid fa-envelope text-xs"></i>
-                <span>Email</span>
-            </a>
+            <!-- Aksi Kanan (Laptop: Email CTA | HP: Tombol Hamburger) -->
+            <div class="flex items-center gap-2.5">
+                <a href="mailto:misbahulanamsidiq5@gmail.com"
+                   class="hidden sm:inline-flex text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-full transition shadow-lg shadow-brand-600/20 items-center gap-2">
+                    <i class="fa-solid fa-envelope text-xs"></i>
+                    <span>Email</span>
+                </a>
+
+                <!-- Tombol Menu Khusus HP -->
+                <button type="button"
+                        onclick="toggleMobileMenu()"
+                        aria-label="Buka Menu Navigasi"
+                        class="md:hidden w-10 h-10 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 flex items-center justify-center shadow-sm transition active:scale-95">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MODE HP: DROPDOWN / DRAWER MENU -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-blue-100 bg-white/95 backdrop-blur-xl px-4 py-4 shadow-lg">
+            <div class="flex flex-col space-y-1.5 text-sm font-semibold">
+                <a href="#tentang" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-user text-brand-600 w-4 text-center"></i>
+                        <span>Tentang Saya</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </a>
+
+                <a href="#pengalaman-basket" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-orange-50/70 text-slate-800 hover:bg-orange-100/70 transition">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-basketball text-orange-500 w-4 text-center"></i>
+                        <span>IT Event Basket (PORPROV XV)</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-orange-400"></i>
+                </a>
+
+                <a href="#keahlian" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-layer-group text-brand-600 w-4 text-center"></i>
+                        <span>Keahlian Utama</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </a>
+
+                <a href="#proyek" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-code text-brand-600 w-4 text-center"></i>
+                        <span>Proyek Pilihan</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </a>
+
+                <a href="Porprov.html" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-file-lines text-orange-500 w-4 text-center"></i>
+                        <span>Halaman Detail PORPROV</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </a>
+
+                <div class="pt-2 border-t border-slate-100 flex gap-2">
+                    <a href="kontak.html" onclick="closeMobileMenu()" class="flex-1 text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                        Kontak
+                    </a>
+                    <a href="mailto:misbahulanamsidiq5@gmail.com" class="flex-1 text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-md shadow-brand-600/20">
+                        Kirim Email
+                    </a>
+                </div>
+            </div>
         </div>
     </nav>
 
+    <!-- MODE HP: BOTTOM NAVIGATION BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-blue-100 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] px-2 py-1.5">
+        <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-semibold">
+            <a href="#" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-blue-50/70 transition">
+                <i class="fa-solid fa-house text-sm mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="#pengalaman-basket" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-orange-600 bg-orange-50/80 transition">
+                <i class="fa-solid fa-basketball text-sm mb-0.5"></i>
+                <span>PORPROV</span>
+            </a>
+            <a href="#keahlian" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-blue-50/70 transition">
+                <i class="fa-solid fa-sliders text-sm mb-0.5"></i>
+                <span>Skill</span>
+            </a>
+            <a href="#proyek" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-blue-50/70 transition">
+                <i class="fa-solid fa-folder-open text-sm mb-0.5"></i>
+                <span>Proyek</span>
+            </a>
+            <a href="mailto:misbahulanamsidiq5@gmail.com" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-brand-700 hover:bg-blue-50 transition">
+                <i class="fa-solid fa-envelope text-sm mb-0.5"></i>
+                <span>Email</span>
+            </a>
+        </div>
+    </div>
+
     <!-- HERO SECTION -->
-    <header class="pt-40 pb-20 px-6 relative z-10">
+    <header class="pt-32 sm:pt-40 pb-20 px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center space-y-6">
 
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100/80 border border-orange-200 text-orange-700 text-xs font-semibold tracking-wide uppercase shadow-sm">
@@ -111,7 +234,7 @@
             </h1>
 
             <p class="text-lg sm:text-xl font-semibold text-brand-700 max-w-2xl mx-auto">
-                Frontend Engineer, Web Development &amp; Event IT Operator Basket 3x3 &amp; 5x5 pada PORPROV Jabar 2026 di Depok, Jawa Barat.
+                Frontend Engineer, Web Development &amp; Event IT Operator Basket 3x3 &amp; 5x5 pada PORPROV XV Jabar 2026 di Depok, Jawa Barat.
             </p>
 
             <!-- DESKRIPSI PERKENALAN -->
@@ -135,7 +258,7 @@
                     <i class="fa-solid fa-basketball text-xs"></i>
                 </a>
 
-                <a href="Project.html"
+                <a href="#proyek"
                    class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-sm px-8 py-3.5 rounded-xl transition shadow-sm">
                     Lihat Proyek Saya
                 </a>
@@ -144,7 +267,7 @@
     </header>
 
     <!-- TENTANG SAYA -->
-    <section id="tentang" class="py-16 px-6 relative z-10">
+    <section id="tentang" class="py-16 px-6 relative z-10 scroll-mt-24">
         <div class="max-w-5xl mx-auto">
             <div class="glass-card rounded-3xl p-8 sm:p-12 glow-bright grid md:grid-cols-12 gap-8 items-center border border-blue-100">
 
@@ -181,7 +304,7 @@
 
                         <p>
                             Saat ini saya menempuh studi S1 Teknik Informatika di
-                            <strong class="text-slate-900">STT Terpadu Nurul Fikri</strong>, menjalani magang sebagai Application Analyst di Diskominfo Kota Depok, serta bertugas sebagai Operator IT Pertandingan Bola Basket (3x3 &amp; 5x5) pada PORPROV Jabar 2026 di Depok.
+                            <strong class="text-slate-900">STT Terpadu Nurul Fikri</strong>, menjalani magang sebagai Application Analyst di Diskominfo Kota Depok, serta bertugas sebagai Operator IT Pertandingan Bola Basket (3x3 &amp; 5x5) pada PORPROV XV Jabar 2026 di Depok.
                         </p>
 
                         <!-- SOCIAL MEDIA -->
@@ -265,7 +388,7 @@
     </section>
 
     <!-- PENGALAMAN IT EVENT BASKET 3x3 & 5x5 -->
-    <section id="pengalaman-basket" class="py-16 px-6 relative z-10">
+    <section id="pengalaman-basket" class="py-16 px-6 relative z-10 scroll-mt-24">
         <div class="max-w-5xl mx-auto space-y-8">
             <div class="text-center space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-100 px-3 py-1 rounded-md border border-orange-200">
@@ -275,7 +398,7 @@
                     Operator IT Event Basket <span class="text-brand-600">3x3 &amp; 5x5</span>
                 </h2>
                 <p class="text-sm text-slate-600 max-w-2xl mx-auto">
-                    PORPROV XV Jawa Barat 2026 • Depok, Jawa Barat
+                    PORPROV XV Jawa Barat 2026 • GOR Kota Depok, Jawa Barat
                 </p>
             </div>
 
@@ -283,70 +406,73 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
                     <div class="flex items-center gap-4">
                         <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center flex-shrink-0 shadow-sm">
-                            <img src="logo-porprov.png"
+                            <img src="images/logo-porprov.png"
                                  alt="Logo PORPROV XV Jawa Barat 2026"
                                  class="w-full h-full object-contain"
-                                 onerror="this.onerror=null;this.src='https://porprovbekasikota2026.id/media/footer/logo-porprov.png';">
+                                 onerror="this.onerror=null;this.src='logo-porprov.png';">
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full">
-                                    <i class="fa-solid fa-trophy text-[10px]"></i> PORPROV XV Jawa Barat 2026
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-trophy text-[10px] text-orange-500"></i> PORPROV XV Jawa Barat 2026
                                 </span>
                             </div>
                             <h3 class="text-xl font-bold text-slate-900">Operator IT &amp; Meja Pertandingan Bola Basket (3x3 &amp; 5x5)</h3>
-                            <p class="text-xs sm:text-sm text-slate-600">Pekan Olahraga Provinsi (PORPROV) XV Jawa Barat 2026 • Venue Kota Depok</p>
+                            <p class="text-xs sm:text-sm text-slate-600">Pekan Olahraga Provinsi (PORPROV) XV Jawa Barat 2026 • GOR Kota Depok</p>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="px-3 py-1 rounded-full bg-blue-50 text-brand-700 border border-blue-200 text-xs font-bold">Kategori 3x3</span>
                         <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold">Kategori 5x5</span>
+                        <a href="Porprov.html" class="px-3.5 py-1 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                            Detail Lengkap
+                        </a>
                     </div>
                 </div>
 
                 <p class="text-sm text-slate-700 leading-relaxed">
-                    Bertugas mendukung kelancaran operasional teknologi informasi pertandingan bola basket 3x3 dan 5x5 selama ajang <strong class="text-slate-900">PORPROV XV Jawa Barat 2026</strong> di Depok—mulai dari fase penyisihan hingga laga semifinal—dengan memastikan pencatatan skor, sinkronisasi layar tampilan pertandingan, serta kesiapan perangkat teknis di lapangan berjalan akurat dan stabil.
+                    Bertugas mendukung kelancaran operasional teknologi informasi pertandingan bola basket 3x3 dan 5x5 selama ajang <strong class="text-slate-900">PORPROV XV Jawa Barat 2026</strong> di <strong class="text-slate-900">GOR Kota Depok</strong> (31 Oktober hingga fase Semi Final &amp; Final)—dengan memastikan input skor <em>real-time</em>, verifikasi <em>Official Match Report</em>, pembaruan data portal <em>Jelajah Utama</em> &amp; <em>City Guide</em>, serta kesiapan teknis di lapangan berjalan akurat dan stabil.
                 </p>
 
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                     <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1.5">
                         <div class="font-bold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-clipboard-list text-brand-600"></i>
-                            <span>Input Skor &amp; Statistik</span>
+                            <span>Input Skor Real-Time</span>
                         </div>
                         <p class="text-slate-600 leading-relaxed">
-                            Menginput skor dan data pertandingan 3x3 &amp; 5x5 secara presisi dan cepat sesuai jalannya laga.
+                            Menginput skor dan data pertandingan 3x3 &amp; 5x5 secara presisi dari penyisihan hingga Semi Final &amp; Final.
                         </p>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1.5">
                         <div class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-tv text-orange-500"></i>
-                            <span>Sinkronisasi Display</span>
+                            <i class="fa-solid fa-file-circle-check text-orange-500"></i>
+                            <span>Official Match Report</span>
                         </div>
                         <p class="text-slate-600 leading-relaxed">
-                            Menjaga tampilan papan skor, jam pertandingan, dan informasi laga tetap selaras di area pertandingan.
+                            Memverifikasi hasil akhir laga bersama <em>table official</em> dan wasit untuk pengesahan laporan resmi.
                         </p>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1.5">
                         <div class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-wifi text-brand-600"></i>
-                            <span>Koneksi &amp; Perangkat</span>
+                            <i class="fa-solid fa-globe text-brand-600"></i>
+                            <span>Portal Jelajah &amp; City Guide</span>
                         </div>
                         <p class="text-slate-600 leading-relaxed">
-                            Memastikan kestabilan PC/laptop, koneksi jaringan lokal, dan melakukan <em>troubleshooting</em> tanggap darurat.
+                            Mengelola pembaruan jadwal, hasil, dan informasi venue pada portal <em>Jelajah Utama</em> &amp; <em>City Guide</em>.
                         </p>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1.5">
                         <div class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-handshake-angle text-orange-500"></i>
-                            <span>Koordinasi Pertandingan</span>
+                            <i class="fa-solid fa-location-dot text-orange-500"></i>
+                            <span>Pos GOR Kota Depok</span>
                         </div>
                         <p class="text-slate-600 leading-relaxed">
-                            Bekerja sama dengan tim meja, pengawas pertandingan, dan panitia agar pergantian laga berjalan tertib.
+                            Koordinasi teknis dan kesiapan perangkat/jaringan Tim IT di GOR Kota Depok selama pertandingan.
                         </p>
                     </div>
                 </div>
@@ -355,7 +481,7 @@
     </section>
 
     <!-- KEAHLIAN -->
-    <section id="keahlian" class="py-16 px-6 relative z-10">
+    <section id="keahlian" class="py-16 px-6 relative z-10 scroll-mt-24">
         <div class="max-w-5xl mx-auto space-y-12">
             <div class="text-center space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-100 px-3 py-1 rounded-md">
@@ -407,7 +533,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-slate-900 mb-2">Operator IT Event</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Operasional IT pertandingan bola basket 3x3 &amp; 5x5 pada PORPROV Jabar 2026, sinkronisasi display, &amp; dukungan teknis venue.
+                        Operasional IT pertandingan bola basket 3x3 &amp; 5x5 pada PORPROV XV Jabar 2026, <em>live scoring</em>, &amp; dukungan teknis venue.
                     </p>
                 </div>
             </div>
@@ -415,7 +541,7 @@
     </section>
 
     <!-- PORTOFOLIO PROYEK -->
-    <section id="proyek" class="py-20 px-6 relative z-10">
+    <section id="proyek" class="py-20 px-6 relative z-10 scroll-mt-24">
         <div class="max-w-6xl mx-auto space-y-12">
             <div class="text-center space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-blue-100 px-3 py-1 rounded-md">
@@ -517,86 +643,28 @@
                 <!-- PROYEK 4 : ELENA STT NF -->
                 <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between">
                     <div>
-                        <div class="w-full h-56 bg-slate-900 relative group flex items-center justify-center p-2 border-b border-slate-800">
-                            <img src="images/ELENA STT NF.png"
-                                 alt="Landing Page Elearning e-Elena STT NF - Dashboard Akademik"
-                                 class="w-full h-full object-cover object-left-top group-hover:scale-105 transition duration-500"
+                        <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-2 border-b border-slate-100">
+                            <img src="images/elena-sttnf.png"
+                                 alt="Portal E-Learning Elena STT Terpadu Nurul Fikri"
+                                 class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
                                  onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
                             <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
-                                Website STT NF
+                                Web Platform
                             </span>
                         </div>
                         <div class="p-6 space-y-3">
                             <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
-                                Landing Page Elearning STT NF (e-Elena)
+                                Sistem Pembelajaran Elena STT NF
                             </h3>
                             <p class="text-slate-600 text-xs leading-relaxed">
-                                Dashboard akademik platform e-learning modern yang menyajikan informasi mata kuliah aktif, status pengumpulan tugas per semester, dan kuis secara responsif.
+                                Eksplorasi antarmuka dan alur pengelolaan materi perkuliahan, penugasan, serta aktivitas akademik mahasiswa di lingkungan STT Terpadu Nurul Fikri.
                             </p>
                         </div>
                     </div>
                     <div class="px-6 pb-6 pt-2">
                         <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100 w-full">
                             <i class="fa-solid fa-code-branch text-xs text-brand-600"></i>
-                            HTML, Tailwind CSS, JS
-                        </span>
-                    </div>
-                </div>
-
-                <!-- PROYEK 5 : DE-POS UMKM DEPOK -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between md:col-span-2">
-                    <div>
-                        <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-6 border-b border-slate-100">
-                            <img src="images/De-POS.png"
-                                 alt="De-POS UMKM Depok"
-                                 class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
-                                Web App
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
-                                De-POS UMKM Depok
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Platform Point of Sale untuk membantu pelaku UMKM di Depok dalam mengelola transaksi, produk, dan aktivitas penjualan secara lebih praktis dan terintegrasi.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
-                            Point of Sale &amp; UMKM
-                        </span>
-                    </div>
-                </div>
-
-                <!-- PROYEK 6 : SISTEM OPERATOR IT BASKET PORPROV JABAR 2026 -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between md:col-span-2">
-                    <div>
-                        <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-6 border-b border-slate-100">
-                            <img src="images/Porprov jabar.png"
-                                 alt="Sistem Operator IT Basket Porprov Jabar 2026"
-                                 class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
-                                Event IT &amp; Scoring
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
-                                Sistem Operator IT Basket PORPROV Jabar 2026
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Dukungan operasional IT, pencatatan/input skor serta statistik pertandingan basket 3x3 &amp; 5x5, sinkronisasi display venue, dan penanganan teknis lapangan selama PORPROV Jabar 2026 di Depok.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100 w-full">
-                            <i class="fa-solid fa-basketball text-xs text-brand-600"></i>
-                            Basket 3x3 &amp; 5x5 • Live Scoring &amp; Venue IT
+                            HTML, CSS, JavaScript, UI/UX
                         </span>
                     </div>
                 </div>
@@ -605,22 +673,40 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="py-8 px-6 border-t border-slate-200/80 bg-white relative z-10 text-xs text-slate-500">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 <span class="text-brand-600 font-semibold">Misbahul Anam Sidiq</span>. Created By MISBAHUL ANAM SIDIQ. All rights reserved.</p>
-            <div class="flex gap-5 text-base">
-                <a href="https://github.com/misbahulanam2206" target="_blank" class="text-slate-400 hover:text-brand-600 transition" title="GitHub">
-                    <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/feed/" target="_blank" class="text-slate-400 hover:text-brand-600 transition" title="LinkedIn">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <a href="https://www.instagram.com/misbah.anam22/" target="_blank" class="text-slate-400 hover:text-orange-500 transition" title="Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
+    <footer class="border-t border-slate-200/80 bg-white/80 backdrop-blur-md py-8 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+            <p class="font-semibold text-slate-800">
+                &copy; 2026 Misbahul Anam Sidiq • STT Terpadu Nurul Fikri
+            </p>
+            <div class="flex items-center gap-5">
+                <a href="Porprov.html" class="hover:text-brand-600 transition">IT Event Basket</a>
+                <a href="mailto:misbahulanamsidiq5@gmail.com" class="hover:text-brand-600 transition">misbahulanamsidiq5@gmail.com</a>
             </div>
         </div>
     </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.add('hidden');
+            icon.classList.replace('fa-xmark', 'fa-bars');
+        }
+    </script>
 
 </body>
 </html>
