@@ -424,7 +424,7 @@
     </section>
 
     <!-- PORTOFOLIO PROYEK -->
-   <section id="proyek" class="py-20 px-6 relative z-10">
+  <section id="proyek" class="py-20 px-6 relative z-10">
     <style>
         .proyek-shell {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(239, 246, 255, 0.85));
@@ -433,8 +433,9 @@
         }
 
         .proyek-scroll-area {
-            max-height: 640px;
+            max-height: 540px;
             overflow: auto;
+            scroll-behavior: auto;
             scrollbar-width: thin;
             scrollbar-color: #3b82f6 #e2e8f0;
         }
@@ -456,9 +457,9 @@
 
         .proyek-scroll-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(310px, 1fr));
+            grid-template-columns: repeat(3, minmax(300px, 1fr));
             gap: 1.5rem;
-            min-width: 980px;
+            min-width: 960px;
         }
     </style>
 
@@ -471,7 +472,7 @@
                 Proyek Pilihan
             </h2>
             <p class="text-xs text-slate-500">
-                Geser atau gunakan tombol navigasi untuk menelusuri proyek ke kanan–kiri maupun atas–bawah.
+                Klik tombol Kiri, Kanan, Atas, atau Bawah untuk menggeser tampilan proyek.
             </p>
         </div>
 
@@ -481,42 +482,42 @@
                 <!-- Filter Kategori -->
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="filterProyek('all')" data-proyek-filter="all"
-                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm transition">
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm transition cursor-pointer">
                         Semua (6)
                     </button>
                     <button type="button" onclick="filterProyek('web')" data-proyek-filter="web"
-                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200 transition">
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200 transition cursor-pointer">
                         Web &amp; POS
                     </button>
                     <button type="button" onclick="filterProyek('mobile')" data-proyek-filter="mobile"
-                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-orange-50 border border-slate-200 transition">
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-orange-50 border border-slate-200 transition cursor-pointer">
                         Mobile &amp; UI
                     </button>
                     <button type="button" onclick="filterProyek('event')" data-proyek-filter="event"
-                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200 transition">
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200 transition cursor-pointer">
                         IT Event
                     </button>
                 </div>
 
-                <!-- Tombol Scroll Kanan-Kiri & Atas-Bawah -->
+                <!-- Tombol Klik Kanan-Kiri & Atas-Bawah -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="scrollProyek(-340, 0)" title="Geser Kiri"
-                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-200 shadow-sm transition flex items-center gap-1">
+                    <button type="button" id="btn-proyek-kiri" onclick="geserArah('kiri')"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-blue-50 active:scale-95 text-slate-700 border border-slate-200 shadow-sm transition flex items-center gap-1.5 cursor-pointer select-none">
                         <i class="fa-solid fa-arrow-left text-brand-600"></i>
                         <span>Kiri</span>
                     </button>
-                    <button type="button" onclick="scrollProyek(340, 0)" title="Geser Kanan"
-                            class="px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition flex items-center gap-1">
+                    <button type="button" id="btn-proyek-kanan" onclick="geserArah('kanan')"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 active:scale-95 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer select-none">
                         <span>Kanan</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
-                    <button type="button" onclick="scrollProyek(0, -260)" title="Geser Atas"
-                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-orange-50 text-slate-700 border border-slate-200 shadow-sm transition flex items-center gap-1">
+                    <button type="button" id="btn-proyek-atas" onclick="geserArah('atas')"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-orange-50 active:scale-95 text-slate-700 border border-slate-200 shadow-sm transition flex items-center gap-1.5 cursor-pointer select-none">
                         <i class="fa-solid fa-arrow-up text-orange-500"></i>
                         <span>Atas</span>
                     </button>
-                    <button type="button" onclick="scrollProyek(0, 260)" title="Geser Bawah"
-                            class="px-3 py-2 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition flex items-center gap-1">
+                    <button type="button" id="btn-proyek-bawah" onclick="geserArah('bawah')"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 active:scale-95 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer select-none">
                         <span>Bawah</span>
                         <i class="fa-solid fa-arrow-down"></i>
                     </button>
@@ -707,10 +708,24 @@
     </div>
 
     <script>
-        function scrollProyek(dx, dy) {
-            const el = document.getElementById('proyek-scroll-container');
-            if (!el) return;
-            el.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
+        function geserArah(arah) {
+            const box = document.getElementById('proyek-scroll-container');
+            if (!box) return;
+
+            const langkahX = 320;
+            const langkahY = 240;
+
+            if (arah === 'kiri') {
+                box.scrollLeft = Math.max(0, box.scrollLeft - langkahX);
+            } else if (arah === 'kanan') {
+                const maxX = box.scrollWidth - box.clientWidth;
+                box.scrollLeft = Math.min(maxX, box.scrollLeft + langkahX);
+            } else if (arah === 'atas') {
+                box.scrollTop = Math.max(0, box.scrollTop - langkahY);
+            } else if (arah === 'bawah') {
+                const maxY = box.scrollHeight - box.clientHeight;
+                box.scrollTop = Math.min(maxY, box.scrollTop + langkahY);
+            }
         }
 
         function filterProyek(kat) {
@@ -733,8 +748,11 @@
                 item.classList.toggle('hidden', !cocok);
             });
 
-            const container = document.getElementById('proyek-scroll-container');
-            if (container) container.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+            const box = document.getElementById('proyek-scroll-container');
+            if (box) {
+                box.scrollLeft = 0;
+                box.scrollTop = 0;
+            }
         }
     </script>
 </section>
