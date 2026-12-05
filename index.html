@@ -424,201 +424,320 @@
     </section>
 
     <!-- PORTOFOLIO PROYEK -->
-    <section id="proyek" class="py-20 px-6 relative z-10">
+   <section id="proyek" class="py-20 px-6 relative z-10">
+    <style>
+        .proyek-shell {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(239, 246, 255, 0.85));
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            box-shadow: 0 24px 50px -20px rgba(30, 58, 138, 0.14);
+        }
 
-        <div class="max-w-6xl mx-auto space-y-12">
+        .proyek-scroll-area {
+            max-height: 640px;
+            overflow: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #3b82f6 #e2e8f0;
+        }
 
-            <div class="text-center space-y-2">
+        .proyek-scroll-area::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
 
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-blue-100 px-3 py-1 rounded-md">
-                    Koleksi Karya
-                </span>
+        .proyek-scroll-area::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
 
-                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
-                    Proyek Pilihan
-                </h2>
+        .proyek-scroll-area::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #2563eb, #f97316);
+            border-radius: 9999px;
+        }
 
+        .proyek-scroll-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(310px, 1fr));
+            gap: 1.5rem;
+            min-width: 980px;
+        }
+    </style>
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        <div class="text-center space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-blue-100 px-3 py-1 rounded-md">
+                Koleksi Karya
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+                Proyek Pilihan
+            </h2>
+            <p class="text-xs text-slate-500">
+                Geser atau gunakan tombol navigasi untuk menelusuri proyek ke kanan–kiri maupun atas–bawah.
+            </p>
+        </div>
+
+        <!-- Desain Wadah Terpisah + Kontrol Navigasi -->
+        <div class="proyek-shell rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-blue-100">
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="filterProyek('all')" data-proyek-filter="all"
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm transition">
+                        Semua (6)
+                    </button>
+                    <button type="button" onclick="filterProyek('web')" data-proyek-filter="web"
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200 transition">
+                        Web &amp; POS
+                    </button>
+                    <button type="button" onclick="filterProyek('mobile')" data-proyek-filter="mobile"
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-orange-50 border border-slate-200 transition">
+                        Mobile &amp; UI
+                    </button>
+                    <button type="button" onclick="filterProyek('event')" data-proyek-filter="event"
+                            class="proyek-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200 transition">
+                        IT Event
+                    </button>
+                </div>
+
+                <!-- Tombol Scroll Kanan-Kiri & Atas-Bawah -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="scrollProyek(-340, 0)" title="Geser Kiri"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-200 shadow-sm transition flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-left text-brand-600"></i>
+                        <span>Kiri</span>
+                    </button>
+                    <button type="button" onclick="scrollProyek(340, 0)" title="Geser Kanan"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition flex items-center gap-1">
+                        <span>Kanan</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button type="button" onclick="scrollProyek(0, -260)" title="Geser Atas"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-orange-50 text-slate-700 border border-slate-200 shadow-sm transition flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-up text-orange-500"></i>
+                        <span>Atas</span>
+                    </button>
+                    <button type="button" onclick="scrollProyek(0, 260)" title="Geser Bawah"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition flex items-center gap-1">
+                        <span>Bawah</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+            <!-- Area Scroll 2 Arah (Kanan-Kiri & Atas-Bawah) -->
+            <div id="proyek-scroll-container" class="proyek-scroll-area rounded-2xl bg-slate-100/70 p-4 border border-slate-200/80">
+                <div class="proyek-scroll-grid">
 
-                <!-- PROYEK 1 : RACHMA LAUNDRY MART -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="w-full h-56 bg-slate-100 relative group flex items-center justify-center p-2 border-b border-slate-100">
-                            <img src="images/rachma laundry.png"
-                                 alt="Website E-Commerce UMKM Laundry - Rachma Laundry Mart"
-                                 class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
-                                Web App
+                    <!-- PROYEK 1 : RACHMA LAUNDRY MART -->
+                    <div class="proyek-item group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-proyek-kat="web">
+                        <div>
+                            <div class="w-full h-56 bg-slate-100 relative group flex items-center justify-center p-2 border-b border-slate-100">
+                                <img src="images/rachma laundry.png"
+                                     alt="Website E-Commerce UMKM Laundry - Rachma Laundry Mart"
+                                     class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
+                                     onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+                                    Web App
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
+                                    Website E-Commerce UMKM Laundry
+                                </h3>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Sistem pemesanan layanan laundry online terintegrasi dengan kalkulator berat, manajemen transaksi, dan database MySQL.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
+                                <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
+                                HTML, CSS, JS, MySQL
                             </span>
                         </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
-                                Website E-Commerce UMKM Laundry
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Sistem pemesanan layanan laundry online terintegrasi dengan kalkulator berat, manajemen transaksi, dan database MySQL.
-                            </p>
-                        </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
-                            HTML, CSS, JS, MySQL
-                        </span>
-                    </div>
-                </div>
 
-                <!-- PROYEK 2 : KIP-K TRACKER -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="w-full h-56 bg-white relative group flex items-center justify-center p-4 border-b border-slate-100">
-                            <img src="images/kipk application.png"
-                                 alt="Aplikasi Mobile KIP Kuliah Tracker - STT NF"
-                                 class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
-                                Aplikasi MOBILE
+                    <!-- PROYEK 2 : KIP-K TRACKER -->
+                    <div class="proyek-item group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-proyek-kat="mobile">
+                        <div>
+                            <div class="w-full h-56 bg-white relative group flex items-center justify-center p-4 border-b border-slate-100">
+                                <img src="images/kipk application.png"
+                                     alt="Aplikasi Mobile KIP Kuliah Tracker - STT NF"
+                                     class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
+                                     onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
+                                    Aplikasi MOBILE
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                    Aplikasi Mobile KIP Kuliah Tracker
+                                </h3>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Platform berbasis web &amp; mobile untuk memantau serta memverifikasi alur pencairan dan pencatatan keuangan KIP Kuliah.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100 w-full">
+                                <i class="fa-solid fa-code-branch text-xs text-brand-600"></i>
+                                Node.js, Express, React, MySQL
                             </span>
                         </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
-                                Aplikasi Mobile KIP Kuliah Tracker
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Platform berbasis web &amp; mobile untuk memantau serta memverifikasi alur pencairan dan pencatatan keuangan KIP Kuliah.
-                            </p>
-                        </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-brand-600"></i>
-                            Node.js, Express, React, MySQL
-                        </span>
-                    </div>
-                </div>
 
-                <!-- PROYEK 3 : KAI COMMUTER -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-2 border-b border-slate-100">
-                            <img src="images/kai-commuter.png"
-                                 alt="Landing Page & Interface Aplikasi C-Access KAI Commuter"
-                                 class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
-                                Web UI / Mobile UI
+                    <!-- PROYEK 3 : KAI COMMUTER -->
+                    <div class="proyek-item group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-proyek-kat="mobile">
+                        <div>
+                            <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-2 border-b border-slate-100">
+                                <img src="images/kai-commuter.png"
+                                     alt="Landing Page & Interface Aplikasi C-Access KAI Commuter"
+                                     class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
+                                     onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+                                    Web UI / Mobile UI
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
+                                    Redesain UI Aplikasi C-Access KAI Commuter
+                                </h3>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Redesain antarmuka informasi layanan KRL Commuter Line Jabodetabek yang modern, terintegrasi informasi saldo KMT, fitur jadwal, rute, dan stasiun.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
+                                <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
+                                HTML, Tailwind CSS, JS, Figma
                             </span>
                         </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
-                                Redesain UI Aplikasi C-Access KAI Commuter
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Redesain antarmuka informasi layanan KRL Commuter Line Jabodetabek yang modern, terintegrasi informasi saldo KMT, fitur jadwal, rute, dan stasiun.
-                            </p>
-                        </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
-                            HTML, Tailwind CSS, JS, Figma
-                        </span>
-                    </div>
-                </div>
 
-                <!-- PROYEK 4 : ELENA STT NF -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="w-full h-56 bg-slate-900 relative group flex items-center justify-center p-2 border-b border-slate-800">
-                            <img src="images/ELENA STT NF.png"
-                                 alt="Landing Page Elearning e-Elena STT NF - Dashboard Akademik"
-                                 class="w-full h-full object-cover object-left-top group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
-                                Website STT NF
+                    <!-- PROYEK 4 : ELENA STT NF -->
+                    <div class="proyek-item group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-proyek-kat="web">
+                        <div>
+                            <div class="w-full h-56 bg-slate-900 relative group flex items-center justify-center p-2 border-b border-slate-800">
+                                <img src="images/ELENA STT NF.png"
+                                     alt="Landing Page Elearning e-Elena STT NF - Dashboard Akademik"
+                                     class="w-full h-full object-cover object-left-top group-hover:scale-105 transition duration-500"
+                                     onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
+                                    Website STT NF
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                    Landing Page Elearning STT NF (e-Elena)
+                                </h3>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Dashboard akademik platform e-learning modern yang menyajikan informasi mata kuliah aktif, status pengumpulan tugas per semester, dan kuis secara responsif.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100 w-full">
+                                <i class="fa-solid fa-code-branch text-xs text-brand-600"></i>
+                                HTML, Tailwind CSS, JS
                             </span>
                         </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
-                                Landing Page Elearning STT NF (e-Elena)
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Dashboard akademik platform e-learning modern yang menyajikan informasi mata kuliah aktif, status pengumpulan tugas per semester, dan kuis secara responsif.
-                            </p>
-                        </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-brand-600"></i>
-                            HTML, Tailwind CSS, JS
-                        </span>
-                    </div>
-                </div>
 
-                <!-- PROYEK 5 : DE-POS UMKM DEPOK -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between md:col-span-2">
-                    <div>
-                        <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-6 border-b border-slate-100">
-                            <img src="images/De-POS.png"
-                                 alt="De-POS UMKM Depok"
-                                 class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
-                                Web App
+                    <!-- PROYEK 5 : DE-POS UMKM DEPOK -->
+                    <div class="proyek-item group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-proyek-kat="web">
+                        <div>
+                            <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-6 border-b border-slate-100">
+                                <img src="images/De-POS.png"
+                                     alt="De-POS UMKM Depok"
+                                     class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
+                                     onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600'">
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+                                    Web App
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
+                                    De-POS UMKM Depok
+                                </h3>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Platform Point of Sale untuk membantu pelaku UMKM di Depok dalam mengelola transaksi, produk, dan aktivitas penjualan secara lebih praktis dan terintegrasi.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
+                                <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
+                                Point of Sale &amp; UMKM
                             </span>
                         </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
-                                De-POS UMKM Depok
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Platform Point of Sale untuk membantu pelaku UMKM di Depok dalam mengelola transaksi, produk, dan aktivitas penjualan secara lebih praktis dan terintegrasi.
-                            </p>
-                        </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
-                            Point of Sale &amp; UMKM
-                        </span>
-                    </div>
-                </div>
 
-                 <!-- PROYEK 6 Sistem Oparator IT Basket Porprov jabar 2026 -->
-                <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between md:col-span-2">
-                    <div>
-                        <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-6 border-b border-slate-100">
-                            <img src="images/Porprov jabar.png"
-                                 alt="Sistem Operator IT Basket Porprov Jabar 2026"
-                                 class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600'">
-                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
-                                Web App
+                    <!-- PROYEK 6 : SISTEM OPERATOR IT BASKET PORPROV JABAR 2026 -->
+                    <div class="proyek-item group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-proyek-kat="event">
+                        <div>
+                            <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-6 border-b border-slate-100">
+                                <img src="images/Porprov jabar.png"
+                                     alt="Sistem Operator IT Basket Porprov Jabar 2026"
+                                     class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
+                                     onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=600'">
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+                                    Web App
+                                </span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
+                                    Sistem Operator IT Basket Porprov Jabar 2026
+                                </h3>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Sistem manajemen operasional IT untuk pertandingan bola basket 3x3 &amp; 5x5 pada PORPROV Jabar 2026, termasuk sinkronisasi display, pengaturan jadwal, dan dukungan teknis venue.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
+                                <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
+                                IT Event &amp; Operator
                             </span>
                         </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
-                                Sistem Operator IT Basket Porprov Jabar 2026
-                            </h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
-                                Sistem manajemen operasional IT untuk pertandingan bola basket 3x3 & 5x5 pada PORPROV Jabar 2026, termasuk sinkronisasi display, pengaturan jadwal, dan dukungan teknis venue.
-                            </p>
-                        </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
-                            <i class="fa-solid fa-code-branch text-xs text-orange-500"></i>
-                            IT Event & Operator
-                        </span>
-                    </div>
-                </div>
 
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+
+    <script>
+        function scrollProyek(dx, dy) {
+            const el = document.getElementById('proyek-scroll-container');
+            if (!el) return;
+            el.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
+        }
+
+        function filterProyek(kat) {
+            const items = document.querySelectorAll('.proyek-item');
+            const btns = document.querySelectorAll('.proyek-filter-btn');
+
+            btns.forEach(btn => {
+                const aktif = btn.dataset.proyekFilter === kat;
+                btn.classList.toggle('bg-brand-600', aktif);
+                btn.classList.toggle('text-white', aktif);
+                btn.classList.toggle('shadow-sm', aktif);
+                btn.classList.toggle('bg-white', !aktif);
+                btn.classList.toggle('text-slate-700', !aktif);
+                btn.classList.toggle('border', !aktif);
+                btn.classList.toggle('border-slate-200', !aktif);
+            });
+
+            items.forEach(item => {
+                const cocok = kat === 'all' || item.dataset.proyekKat === kat;
+                item.classList.toggle('hidden', !cocok);
+            });
+
+            const container = document.getElementById('proyek-scroll-container');
+            if (container) container.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+        }
+    </script>
+</section>
 
     <!-- KONTAK -->
     <section id="kontak" class="py-20 px-6 relative z-10">
