@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengalaman Tim IT Basket — PORPROV XV Jawa Barat 2026 | Misbahul Anam Sidiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #061024;
+      color: #f8fafc;
+    }
+    .court-pattern {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .glass-card {
+      background: rgba(10, 25, 54, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 64, 124, 0.7);
+    }
+  </style>
+</head>
+<body class="court-pattern min-h-screen antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 border-b border-blue-900/70 bg-[#050d1d]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Slot Logo PORPROV XV (Klik untuk uji coba pilih file logo dari lokal) -->
+        <label title="Klik untuk ganti file logo PORPROV" class="cursor-pointer relative group w-10 h-10 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-lg shadow-blue-600/25 border border-sky-400/50 overflow-hidden shrink-0">
+          <!-- Simpan file logo resmi PORPROV XV di folder images/logo-porprov.png -->
+          <img id="nav-logo" src="images/logo-porprov.png" alt="Logo PORPROV XV Jawa Barat 2026" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('nav-logo-fallback').classList.remove('hidden');" />
+          
+          <!-- Fallback teks/emblem jika file logo-porprov.png belum dimasukkan -->
+          <div id="nav-logo-fallback" class="hidden flex flex-col items-center justify-center leading-none text-center">
+            <span class="text-[8px] font-extrabold text-blue-700 tracking-tighter">PORPROV</span>
+            <span class="text-[11px] font-black text-slate-900 leading-none">XV</span>
+          </div>
+
+          <input type="file" accept="image/*" class="hidden" onchange="loadLogoPreview(event)" />
+        </label>
+
+        <div>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white block leading-none">Misbahul Anam Sidiq</span>
+          <span class="text-[11px] text-sky-400 font-medium">IT Operator • PORPROV XV Jabar 2026</span>
+        </div>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-6 text-sm text-blue-100/80">
+        <a href="#ringkasan" class="hover:text-sky-400 transition">Ringkasan</a>
+        <a href="#tanggung-jawab" class="hover:text-sky-400 transition">Tugas Teknis</a>
+        <a href="#dokumentasi" class="hover:text-sky-400 transition">Dokumentasi</a>
+        <a href="#kontak" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="ringkasan" class="relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-blue-900/70">
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-sky-400/35 text-sky-300 text-xs font-semibold mb-5">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        PORPROV XV JAWA BARAT 2026 • CABOR BOLA BASKET
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight max-w-3xl">
+        Operator IT & Tim IT <br class="hidden sm:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-orange-400">
+          Bola Basket 5x5 & 3x3
+        </span>
+      </h1>
+
+      <p class="mt-4 text-blue-100/80 text-base sm:text-lg max-w-2xl leading-relaxed">
+        Bertanggung jawab penuh atas operasional sistem skor <span class="text-white font-semibold">real-time</span>, validasi berita acara pertandingan resmi, hingga sinkronisasi portal informasi pertandingan pada gelaran <span class="text-white font-semibold">PORPROV XV Jawa Barat 2026 di GOR Kota Depok</span>.
+      </p>
+
+      <!-- Key Highlights / Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-sky-300/70 uppercase tracking-wider">Kategori Cabor</p>
+          <p class="text-lg sm:text-xl font-bold text-white mt-1">Basket 5x5 & 3x3</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-sky-300/70 uppercase tracking-wider">Fase Krusial</p>
+          <p class="text-base sm:text-lg font-bold text-sky-300 mt-1 leading-snug">Penyisihan Grup</p>
+          <p class="text-base sm:text-lg font-bold text-orange-400 leading-snug">31 Okt – Final</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-sky-300/70 uppercase tracking-wider">Tuan Rumah</p>
+          <p class="text-lg sm:text-xl font-bold text-white mt-1">Kota Depok</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <p class="text-xs text-sky-300/70 uppercase tracking-wider">Pos Koordinasi</p>
+          <p class="text-lg sm:text-xl font-bold text-white mt-1">GOR Kota Depok</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+
+    <!-- Section: Tanggung Jawab & Filter -->
+    <section id="tanggung-jawab">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white border-l-4 border-sky-400 pl-3">
+            Peran & Tanggung Jawab Teknis
+          </h2>
+          <p class="text-blue-200/70 text-sm mt-1">Rincian tugas operasional IT selama kompetisi bola basket berlangsung.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="filter-container">
+          <button onclick="filterTasks('all')" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition" data-filter="all">
+            Semua Tugas
+          </button>
+          <button onclick="filterTasks('scoring')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-950/80 text-blue-200 hover:bg-blue-900 transition" data-filter="scoring">
+            Live Scoring
+          </button>
+          <button onclick="filterTasks('verifikasi')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-950/80 text-blue-200 hover:bg-blue-900 transition" data-filter="verifikasi">
+            Verifikasi & Laporan
+          </button>
+          <button onclick="filterTasks('portal')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-950/80 text-blue-200 hover:bg-blue-900 transition" data-filter="portal">
+            Portal & Koordinasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Task Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="task-grid">
+        
+        <!-- Card 1 -->
+        <div class="task-card glass-card rounded-2xl p-6 hover:border-sky-400/60 transition" data-category="scoring">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-orange-500/15 text-orange-400 text-xs font-semibold">Live Scoring</span>
+            <span class="text-xs text-sky-300/70 font-mono">5x5 & 3x3</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Penginputan Skor Real-Time (31 Okt – Day 8 Semi Final hingga Final)</h3>
+          <p class="text-blue-100/80 text-sm leading-relaxed">
+            Mengoperasikan sistem pencatatan skor langsung (<span class="text-white font-medium">live scoring</span>) untuk pertandingan bola basket kategori 5x5 dan 3x3 dari babak penyisihan hingga fase krusial <span class="text-sky-300 font-medium">31 Oktober – Final</span> dengan akurasi tinggi dan latensi minimal.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="task-card glass-card rounded-2xl p-6 hover:border-sky-400/60 transition" data-category="verifikasi">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Validasi Data</span>
+            <span class="text-xs text-sky-300/70 font-mono">Official Report</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Verifikasi Hasil & Official Match Report</h3>
+          <p class="text-blue-100/80 text-sm leading-relaxed">
+            Melakukan cross-check skor akhir bersama <span class="text-white font-medium">table official</span> dan wasit pertandingan sebelum mengesahkan serta menerbitkan laporan hasil pertandingan resmi (<span class="text-white font-medium">Official Match Report</span>).
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="task-card glass-card rounded-2xl p-6 hover:border-sky-400/60 transition" data-category="portal">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 text-xs font-semibold">Manajemen Portal</span>
+            <span class="text-xs text-sky-300/70 font-mono">Web & Info</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Input Data Portal Jelajah Utama & City Guide</h3>
+          <p class="text-blue-100/80 text-sm leading-relaxed">
+            Mengelola serta memperbarui jadwal pertandingan, klasemen, dan informasi venue bola basket pada portal informasi publik <span class="text-white font-medium">Jelajah Utama</span> dan <span class="text-white font-medium">City Guide</span> Kota Depok.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="task-card glass-card rounded-2xl p-6 hover:border-sky-400/60 transition" data-category="portal">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-blue-500/20 text-sky-300 text-xs font-semibold">Koordinasi Teknis</span>
+            <span class="text-xs text-sky-300/70 font-mono">Venue Basket</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Briefing & Sinkronisasi Tim IT di GOR Kota Depok</h3>
+          <p class="text-blue-100/80 text-sm leading-relaxed">
+            Melakukan koordinasi teknis bersama panitia pelaksana dan jajaran Tim IT di <span class="text-white font-medium">GOR Kota Depok</span> untuk memastikan kesiapan jaringan, perangkat, dan alur pelaporan pertandingan secara langsung di lapangan.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section: Dokumentasi Foto -->
+    <section id="dokumentasi">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white border-l-4 border-sky-400 pl-3">
+            Dokumentasi Lapangan
+          </h2>
+          <p class="text-blue-200/70 text-sm mt-1">
+            Dokumentasi operasional Tim IT di venue pertandingan Cabor Bola Basket PORPROV XV Jawa Barat 2026.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Slot Foto 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-64 bg-[#06132b] flex items-center justify-center overflow-hidden group">
+            <img id="preview-1" src="images/Porprov jabar.png" alt="Dokumentasi Live Scoring Basket PORPROV XV" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('placeholder-1').classList.remove('hidden');" />
+            
+            <!-- Placeholder visual jika file belum ditemukan -->
+            <div id="placeholder-1" class="hidden text-center p-6">
+              <div class="w-12 h-12 rounded-full bg-blue-500/15 text-sky-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <p class="text-sm font-medium text-blue-100">Slot Foto 1: Meja Operator / Live Scoring</p>
+              <p class="text-xs text-blue-300/60 mt-1">Path: <span class="text-blue-200">images/Porprov jabar.png</span></p>
+            </div>
+
+            <label class="absolute bottom-3 right-3 cursor-pointer px-3 py-1.5 rounded-lg bg-[#050d1d]/90 hover:bg-blue-600 text-xs font-medium text-white border border-blue-700/70 transition">
+              Ganti Foto
+              <input type="file" accept="image/*" class="hidden" onchange="loadPreview(event, 'preview-1', 'placeholder-1')" />
+            </label>
+          </div>
+          <div class="p-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">31 Okt – Final • Babak Semi Final & Final</span>
+            <h3 class="text-base font-bold text-white mt-1">Operasional Live Scoring Cabor Bola Basket</h3>
+            <p class="text-blue-200/75 text-sm mt-1">Penginputan skor akhir dan statistik pertandingan secara real-time di venue pertandingan.</p>
+          </div>
+        </div>
+
+        <!-- Slot Foto 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-64 bg-[#06132b] flex items-center justify-center overflow-hidden group">
+            <img id="preview-2" src="images/koordinasi-gor-depok.jpg" alt="Dokumentasi Koordinasi Tim IT GOR Kota Depok" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('placeholder-2').classList.remove('hidden');" />
+            
+            <!-- Placeholder visual jika file belum ditemukan -->
+            <div id="placeholder-2" class="hidden text-center p-6">
+              <div class="w-12 h-12 rounded-full bg-blue-500/15 text-sky-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <p class="text-sm font-medium text-blue-100">Slot Foto 2: Koordinasi Tim IT PORPROV</p>
+              <p class="text-xs text-blue-300/60 mt-1">Path: <span class="text-blue-200">images/koordinasi-gor-depok.jpg</span></p>
+            </div>
+
+            <label class="absolute bottom-3 right-3 cursor-pointer px-3 py-1.5 rounded-lg bg-[#050d1d]/90 hover:bg-blue-600 text-xs font-medium text-white border border-blue-700/70 transition">
+              Ganti Foto
+              <input type="file" accept="image/*" class="hidden" onchange="loadPreview(event, 'preview-2', 'placeholder-2')" />
+            </label>
+          </div>
+          <div class="p-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">GOR Kota Depok • Pos Koordinasi</span>
+            <h3 class="text-base font-bold text-white mt-1">Koordinasi Teknis & Sinkronisasi Sistem</h3>
+            <p class="text-blue-200/75 text-sm mt-1">Koordinasi teknis bersama Tim IT di GOR Kota Depok dalam pengelolaan data pertandingan dan portal informasi.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section: Alur Kerja -->
+    <section class="glass-card rounded-2xl p-6 sm:p-8">
+      <h2 class="text-xl font-bold text-white mb-6">Alur Kerja Operasional Pertandingan</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="relative">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-3">1</div>
+          <h3 class="font-bold text-white text-base">Pra-Pertandingan</h3>
+          <p class="text-blue-200/75 text-sm mt-1">Pengecekan koneksi jaringan di GOR Kota Depok, sinkronisasi roster tim 5x5 & 3x3, serta kesiapan sistem input skor.</p>
+        </div>
+        <div class="relative">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-3">2</div>
+          <h3 class="font-bold text-white text-base">Selama Pertandingan</h3>
+          <p class="text-blue-200/75 text-sm mt-1">Input skor real-time per kuarter/babak dari penyisihan grup (31 Okt) hingga Semi Final dan Final.</p>
+        </div>
+        <div class="relative">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-3">3</div>
+          <h3 class="font-bold text-white text-base">Pasca-Pertandingan</h3>
+          <p class="text-blue-200/75 text-sm mt-1">Validasi Official Match Report dan pembaruan jadwal/klasemen pada portal Jelajah Utama & City Guide.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer / Kontak -->
+  <footer id="kontak" class="border-t border-blue-900/70 bg-[#050d1d]/95 py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-white">Misbahul Anam Sidiq</p>
+        <p class="text-xs text-blue-200/70 mt-0.5">Teknik Informatika • Operator IT Cabor Bola Basket PORPROV XV Jabar 2026</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="email-text" class="text-sm text-blue-100 bg-[#0a1936] px-3 py-2 rounded-lg border border-blue-800/70">
+          misbahulanamsidiq5@gmail.com
+        </span>
+        <button onclick="copyEmail()" id="copy-btn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
+          Salin Email
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Filter Kategori Tugas
+    function filterTasks(category) {
+      const cards = document.querySelectorAll('.task-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-blue-950/80', 'text-blue-200');
+          btn.classList.add('bg-blue-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white');
+          btn.classList.add('bg-blue-950/80', 'text-blue-200');
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Preview Upload Logo Navbar
+    function loadLogoPreview(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const logoImg = document.getElementById('nav-logo');
+        const fallback = document.getElementById('nav-logo-fallback');
+        logoImg.src = e.target.result;
+        logoImg.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Preview Upload Foto Dokumentasi Lokal
+    function loadPreview(event, imgId, placeholderId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imgId);
+        const placeholder = document.getElementById(placeholderId);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Salin Email
+    function copyEmail() {
+      const email = document.getElementById('email-text').innerText.trim();
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.innerText = 'Tersalin!';
+        btn.classList.replace('bg-blue-600', 'bg-emerald-600');
+        setTimeout(() => {
+          btn.innerText = 'Salin Email';
+          btn.classList.replace('bg-emerald-600', 'bg-blue-600');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
