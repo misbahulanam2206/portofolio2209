@@ -68,7 +68,7 @@
         <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
             
             <!-- Logo / Branding -->
-            <a href="#beranda" class="flex items-center gap-2 group">
+            <a href="index.html" class="flex items-center gap-2 group">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-crimson-600 to-rose-500 text-white flex items-center justify-center font-black text-lg shadow-md group-hover:scale-105 transition-transform">
                     M
                 </div>
@@ -90,7 +90,7 @@
 
             <!-- Tombol Action & Mobile Menu Toggle -->
             <div class="flex items-center gap-3">
-                <a href="//project" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-semibold shadow-md hover:shadow-lg transition">
+                <a href="project.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-semibold shadow-md hover:shadow-lg transition">
                     <i class="fa-solid fa-eye text-[10px]"></i> Lihat Proyek Saya
                 </a>
 
@@ -103,7 +103,7 @@
 
         <!-- Menu Mobile Overlay (Tampil ketika Hamburger di-klik) -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/60 bg-white/95 backdrop-blur-lg px-6 py-4 space-y-2 shadow-xl">
-            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-crimson-600 transition">Beranda</a>
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-crimson-600 transition">Beranda</a>
             <a href="skill.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-crimson-600 transition">Skill</a>
             <a href="aktivitas.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-crimson-600 transition">Aktivitas</a>
             <a href="sertifikat.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-crimson-600 transition">Sertifikat</a>
@@ -129,21 +129,45 @@
                 Project Yang Pernah <span class="bg-gradient-to-r from-crimson-600 to-rose-500 bg-clip-text text-transparent">Dikerjakan</span>
             </h1>
             <p class="text-slate-500 text-sm max-w-md mx-auto">
-                Kumpulan hasil karya pengembangan web & aplikasi interaktif.
+                Kumpulan hasil karya pengembangan web, sistem informasi, & aplikasi interaktif.
             </p>
         </div>
 
         <!-- Grid Cards Project -->
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            <!-- PROJECT 1: E-Commerce UMKM Laundry -->
+            <!-- PROJECT 1: SI-PENGMAS (MBKM Diskominfo Kota Depok) -->
             <div class="glass-card rounded-3xl p-6 glow-bright border border-rose-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition duration-300">
                 <div class="space-y-4">
-                    <div class="w-full h-44 bg-rose-50/60 rounded-2xl overflow-hidden border border-rose-100 relative group flex items-center justify-center">
-                        <div class="text-center p-4">
-                            <i class="fa-solid fa-shirt text-crimson-500 text-3xl mb-2"></i>
-                            <span class="block text-xs font-bold text-slate-700">Web App Laundry</span>
-                        </div>
+                    <div class="w-full h-44 bg-rose-50/60 rounded-2xl overflow-hidden border border-rose-100 relative group">
+                        <img src="assets/projects/si-pengmas.jpg" alt="Screenshot Sistem Informasi Pengaduan Masyarakat SI-PENGMAS" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/fff1f2/be123c?text=SI-PENGMAS+(MBKM)'">
+                        <span class="absolute top-3 right-3 bg-crimson-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                            MBKM • Diskominfo Depok
+                        </span>
+                    </div>
+
+                    <h2 class="text-lg font-bold text-slate-900 leading-snug">
+                        Sistem Informasi Pengaduan Masyarakat (SI-PENGMAS)
+                    </h2>
+                    
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Sistem layanan aspirasi dan pelaporan warga untuk Pemerintah Kota Depok yang dikembangkan secara mandiri pada peran Application Analyst program MBKM.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <div class="bg-rose-50 border border-rose-100/80 rounded-xl px-3 py-2 flex items-center gap-2 text-[11px] font-bold text-crimson-600">
+                        <i class="fa-solid fa-code text-[10px]"></i>
+                        <span>React.js, Tailwind CSS, Node.js, Express.js</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 2: E-Commerce UMKM Laundry -->
+            <div class="glass-card rounded-3xl p-6 glow-bright border border-rose-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition duration-300">
+                <div class="space-y-4">
+                    <div class="w-full h-44 bg-rose-50/60 rounded-2xl overflow-hidden border border-rose-100 relative group">
+                        <img src="assets/projects/umkm-laundry.jpg" alt="Screenshot Website E-Commerce UMKM Laundry" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/fff1f2/be123c?text=Web+App+Laundry'">
                         <span class="absolute top-3 right-3 bg-crimson-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                             Web App
                         </span>
@@ -161,19 +185,16 @@
                 <div class="pt-2">
                     <div class="bg-rose-50 border border-rose-100/80 rounded-xl px-3 py-2 flex items-center gap-2 text-[11px] font-bold text-crimson-600">
                         <i class="fa-solid fa-code text-[10px]"></i>
-                        <span>HTML, CSS, JS</span>
+                        <span>HTML, CSS, JS, React.js, Node.js, MySQL</span>
                     </div>
                 </div>
             </div>
 
-            <!-- PROJECT 2: Aplikasi Mobile KIP Kuliah Tracker -->
+            <!-- PROJECT 3: Aplikasi Mobile KIP Kuliah Tracker -->
             <div class="glass-card rounded-3xl p-6 glow-bright border border-rose-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition duration-300">
                 <div class="space-y-4">
-                    <div class="w-full h-44 bg-blue-50/60 rounded-2xl overflow-hidden border border-slate-200/60 relative group flex items-center justify-center">
-                        <div class="text-center p-4">
-                            <i class="fa-solid fa-graduation-cap text-blue-600 text-3xl mb-2"></i>
-                            <span class="block text-xs font-bold text-slate-700">Aplikasi Mobile KIP-K</span>
-                        </div>
+                    <div class="w-full h-44 bg-blue-50/60 rounded-2xl overflow-hidden border border-slate-200/60 relative group">
+                        <img src="assets/projects/kipk-tracker.jpg" alt="Screenshot Aplikasi Mobile KIP Kuliah Tracker" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/eff6ff/1d4ed8?text=KIP+Kuliah+Tracker'">
                         <span class="absolute top-3 right-3 bg-rose-100 text-crimson-700 border border-rose-200 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                             Aplikasi MOBILE
                         </span>
@@ -196,14 +217,11 @@
                 </div>
             </div>
 
-            <!-- PROJECT 3: Landing Page KAI Commuter -->
+            <!-- PROJECT 4: Landing Page KAI Commuter -->
             <div class="glass-card rounded-3xl p-6 glow-bright border border-rose-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition duration-300">
                 <div class="space-y-4">
-                    <div class="w-full h-44 bg-slate-100/80 rounded-2xl overflow-hidden border border-slate-200 relative group flex items-center justify-center">
-                        <div class="text-center p-4">
-                            <i class="fa-solid fa-train text-slate-700 text-3xl mb-2"></i>
-                            <span class="block text-xs font-bold text-slate-700">Saldo KMT / E-Money</span>
-                        </div>
+                    <div class="w-full h-44 bg-slate-100/80 rounded-2xl overflow-hidden border border-slate-200 relative group">
+                        <img src="assets/projects/kai-commuter.jpg" alt="Screenshot Landing Page KAI Commuter" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/f1f5f9/334155?text=KAI+Commuter+UI'">
                         <span class="absolute top-3 right-3 bg-crimson-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                             Web UI
                         </span>
@@ -226,14 +244,11 @@
                 </div>
             </div>
 
-            <!-- PROJECT 4: Landing page Elearning STT NF -->
+            <!-- PROJECT 5: Landing page Elearning STT NF -->
             <div class="glass-card rounded-3xl p-6 glow-bright border border-rose-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition duration-300">
                 <div class="space-y-4">
-                    <div class="w-full h-44 bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 relative group flex items-center justify-center">
-                        <div class="text-center p-4 text-white">
-                            <i class="fa-solid fa-book-open-reader text-amber-400 text-3xl mb-2"></i>
-                            <span class="block text-xs font-bold text-slate-200">Dashboard Akademik</span>
-                        </div>
+                    <div class="w-full h-44 bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 relative group">
+                        <img src="assets/projects/elearning-sttnf.jpg" alt="Screenshot Landing Page Elearning STT NF" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=Elearning+STT+NF'">
                         <span class="absolute top-3 right-3 bg-rose-100 text-crimson-700 border border-rose-200 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                             Website STT NF
                         </span>
