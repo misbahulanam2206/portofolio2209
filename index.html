@@ -60,165 +60,42 @@
             letter-spacing: 0.02em;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
-
-        .nav-link {
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -6px;
-            width: 0%;
-            height: 2px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #2563eb, #f97316);
-            transition: width 0.25s ease;
-        }
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white min-h-screen relative overflow-x-hidden pb-24 md:pb-0">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white min-h-screen relative overflow-x-hidden">
 
     <!-- Efek Cahaya / Ambient Gradient Cerah -->
     <div class="fixed -top-40 -left-40 w-[600px] h-[600px] bg-sky-200/50 rounded-full blur-[140px] pointer-events-none z-0"></div>
     <div class="fixed top-1/3 -right-40 w-[500px] h-[500px] bg-amber-200/50 rounded-full blur-[140px] pointer-events-none z-0"></div>
     <div class="fixed -bottom-40 left-1/3 w-[550px] h-[550px] bg-blue-100/60 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-    <!-- NAVIGASI UTAMA (MODE LAPTOP & HP) -->
-    <nav id="top-nav" class="fixed top-0 left-0 w-full z-50 glass-card border-b border-blue-100/90 shadow-sm transition-all duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+    <!-- NAVIGASI -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-blue-100/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 
-            <!-- Brand Logo -->
-            <a href="#" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-1 shrink-0">
-                <span>Misbah<span class="text-orange-500">-</span>developer</span>
+            <a href="#" class="font-serif text-2xl font-bold tracking-tight text-slate-900">
+                Misbah<span class="text-orange-500">-</span>developer
             </a>
 
-            <!-- MODE LAPTOP / DESKTOP MENU -->
-            <div class="hidden md:flex items-center bg-slate-100/80 border border-slate-200/70 rounded-full px-2 py-1.5 gap-1">
-                <a href="#tentang" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
-                    Tentang
-                </a>
-                <a href="#pengalaman-basket" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-basketball text-orange-500 text-xs"></i>
-                    <span>IT Event Basket</span>
-                </a>
-                <a href="#keahlian" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
-                    Keahlian
-                </a>
-                <a href="#proyek" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
-                    Proyek
-                </a>
-                <a href="kontak.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-white transition">
-                    Kontak
-                </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="about.html" class="hover:text-brand-600 transition">Tentang</a>
+                <a href="Porprov.html" class="hover:text-brand-600 transition">IT Event Basket</a>
+                <a href="keahlian.html" class="hover:text-brand-600 transition">Keahlian</a>
+                <a href="project.html" class="hover:text-brand-600 transition">Proyek</a>
+                <a href="kontak.html" class="hover:text-brand-600 transition">Kontak</a>
             </div>
 
-            <!-- Aksi Kanan (Laptop: Email CTA | HP: Tombol Hamburger) -->
-            <div class="flex items-center gap-2.5">
-                <a href="mailto:misbahulanamsidiq5@gmail.com"
-                   class="hidden sm:inline-flex text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-full transition shadow-lg shadow-brand-600/20 items-center gap-2">
-                    <i class="fa-solid fa-envelope text-xs"></i>
-                    <span>Email</span>
-                </a>
-
-                <!-- Tombol Menu Khusus HP -->
-                <button type="button"
-                        onclick="toggleMobileMenu()"
-                        aria-label="Buka Menu Navigasi"
-                        class="md:hidden w-10 h-10 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 flex items-center justify-center shadow-sm transition active:scale-95">
-                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- MODE HP: DROPDOWN / DRAWER MENU -->
-        <div id="mobile-menu" class="md:hidden hidden border-t border-blue-100 bg-white/95 backdrop-blur-xl px-4 py-4 shadow-lg">
-            <div class="flex flex-col space-y-1.5 text-sm font-semibold">
-                <a href="#tentang" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-user text-brand-600 w-4 text-center"></i>
-                        <span>Tentang Saya</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
-                </a>
-
-                <a href="#pengalaman-basket" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-orange-50/70 text-slate-800 hover:bg-orange-100/70 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-basketball text-orange-500 w-4 text-center"></i>
-                        <span>IT Event Basket (PORPROV XV)</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs text-orange-400"></i>
-                </a>
-
-                <a href="#keahlian" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-layer-group text-brand-600 w-4 text-center"></i>
-                        <span>Keahlian Utama</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
-                </a>
-
-                <a href="#proyek" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-code text-brand-600 w-4 text-center"></i>
-                        <span>Proyek Pilihan</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
-                </a>
-
-                <a href="Porprov.html" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-brand-700 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-file-lines text-orange-500 w-4 text-center"></i>
-                        <span>Halaman Detail PORPROV</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
-                </a>
-
-                <div class="pt-2 border-t border-slate-100 flex gap-2">
-                    <a href="kontak.html" onclick="closeMobileMenu()" class="flex-1 text-center py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-                        Kontak
-                    </a>
-                    <a href="mailto:misbahulanamsidiq5@gmail.com" class="flex-1 text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-md shadow-brand-600/20">
-                        Kirim Email
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- MODE HP: BOTTOM NAVIGATION BAR -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-blue-100 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] px-2 py-1.5">
-        <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-semibold">
-            <a href="#" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-blue-50/70 transition">
-                <i class="fa-solid fa-house text-sm mb-0.5"></i>
-                <span>Home</span>
-            </a>
-            <a href="#pengalaman-basket" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-orange-600 bg-orange-50/80 transition">
-                <i class="fa-solid fa-basketball text-sm mb-0.5"></i>
-                <span>PORPROV</span>
-            </a>
-            <a href="#keahlian" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-blue-50/70 transition">
-                <i class="fa-solid fa-sliders text-sm mb-0.5"></i>
-                <span>Skill</span>
-            </a>
-            <a href="#proyek" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-blue-50/70 transition">
-                <i class="fa-solid fa-folder-open text-sm mb-0.5"></i>
-                <span>Proyek</span>
-            </a>
-            <a href="mailto:misbahulanamsidiq5@gmail.com" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-brand-700 hover:bg-blue-50 transition">
-                <i class="fa-solid fa-envelope text-sm mb-0.5"></i>
+            <a href="mailto:misbahulanamsidiq5@gmail.com"
+               class="text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-full transition shadow-lg shadow-brand-600/20 flex items-center gap-2">
+                <i class="fa-solid fa-envelope text-xs"></i>
                 <span>Email</span>
             </a>
         </div>
-    </div>
+    </nav>
 
     <!-- HERO SECTION -->
-    <header class="pt-32 sm:pt-40 pb-20 px-6 relative z-10">
+    <header class="pt-40 pb-20 px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center space-y-6">
 
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100/80 border border-orange-200 text-orange-700 text-xs font-semibold tracking-wide uppercase shadow-sm">
@@ -258,7 +135,7 @@
                     <i class="fa-solid fa-basketball text-xs"></i>
                 </a>
 
-                <a href="#proyek"
+                <a href="project.html"
                    class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-sm px-8 py-3.5 rounded-xl transition shadow-sm">
                     Lihat Proyek Saya
                 </a>
@@ -267,7 +144,7 @@
     </header>
 
     <!-- TENTANG SAYA -->
-    <section id="tentang" class="py-16 px-6 relative z-10 scroll-mt-24">
+    <section id="tentang" class="py-16 px-6 relative z-10">
         <div class="max-w-5xl mx-auto">
             <div class="glass-card rounded-3xl p-8 sm:p-12 glow-bright grid md:grid-cols-12 gap-8 items-center border border-blue-100">
 
@@ -388,7 +265,7 @@
     </section>
 
     <!-- PENGALAMAN IT EVENT BASKET 3x3 & 5x5 -->
-    <section id="pengalaman-basket" class="py-16 px-6 relative z-10 scroll-mt-24">
+    <section id="pengalaman-basket" class="py-16 px-6 relative z-10">
         <div class="max-w-5xl mx-auto space-y-8">
             <div class="text-center space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-100 px-3 py-1 rounded-md border border-orange-200">
@@ -481,7 +358,7 @@
     </section>
 
     <!-- KEAHLIAN -->
-    <section id="keahlian" class="py-16 px-6 relative z-10 scroll-mt-24">
+    <section id="keahlian" class="py-16 px-6 relative z-10">
         <div class="max-w-5xl mx-auto space-y-12">
             <div class="text-center space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-100 px-3 py-1 rounded-md">
@@ -541,7 +418,7 @@
     </section>
 
     <!-- PORTOFOLIO PROYEK -->
-    <section id="proyek" class="py-20 px-6 relative z-10 scroll-mt-24">
+    <section id="proyek" class="py-20 px-6 relative z-10">
         <div class="max-w-6xl mx-auto space-y-12">
             <div class="text-center space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-blue-100 px-3 py-1 rounded-md">
@@ -684,29 +561,6 @@
             </div>
         </div>
     </footer>
-
-    <script>
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const icon = document.getElementById('mobile-menu-icon');
-            const isHidden = menu.classList.contains('hidden');
-
-            if (isHidden) {
-                menu.classList.remove('hidden');
-                icon.classList.replace('fa-bars', 'fa-xmark');
-            } else {
-                menu.classList.add('hidden');
-                icon.classList.replace('fa-xmark', 'fa-bars');
-            }
-        }
-
-        function closeMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const icon = document.getElementById('mobile-menu-icon');
-            menu.classList.add('hidden');
-            icon.classList.replace('fa-xmark', 'fa-bars');
-        }
-    </script>
 
 </body>
 </html>
