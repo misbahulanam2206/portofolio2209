@@ -79,10 +79,10 @@
             </a>
 
             <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-                <a href="about.html" class="hover:text-brand-600 transition">Tentang</a>
-                <a href="Porprov.html" class="hover:text-brand-600 transition">IT Event Basket</a>
-                <a href="keahlian.html" class="hover:text-brand-600 transition">Keahlian</a>
-                <a href="project.html" class="hover:text-brand-600 transition">Proyek</a>
+                <a href="#tentang" class="hover:text-brand-600 transition">Tentang</a>
+                <a href="#pengalaman-basket" class="hover:text-brand-600 transition">IT Event Basket</a>
+                <a href="#keahlian" class="hover:text-brand-600 transition">Keahlian</a>
+                <a href="#proyek" class="hover:text-brand-600 transition">Proyek</a>
                 <a href="kontak.html" class="hover:text-brand-600 transition">Kontak</a>
             </div>
 
@@ -135,7 +135,7 @@
                     <i class="fa-solid fa-basketball text-xs"></i>
                 </a>
 
-                <a href="project.html"
+                <a href="#proyek"
                    class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-sm px-8 py-3.5 rounded-xl transition shadow-sm">
                     Lihat Proyek Saya
                 </a>
@@ -150,10 +150,15 @@
 
                 <div class="md:col-span-5 relative group">
                     <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100 border-2 border-orange-200 relative shadow-md">
-                        <img src="images/foto2.png"
+                        <img id="img-profil"
+                             src="images/foto2.png"
                              alt="Misbahul Anam Sidiq"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                             onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600'">
+                             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600';">
+                        <label class="absolute bottom-2.5 right-2.5 cursor-pointer bg-white/90 hover:bg-brand-600 text-slate-700 hover:text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 shadow transition">
+                            <i class="fa-solid fa-camera mr-1"></i>Foto
+                            <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'img-profil')">
+                        </label>
                     </div>
                 </div>
 
@@ -282,11 +287,16 @@
             <div class="glass-card rounded-3xl p-8 sm:p-10 glow-bright border border-blue-100 space-y-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
                     <div class="flex items-center gap-4">
-                        <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center flex-shrink-0 shadow-sm">
-                            <img src="logo-porprov.png"
+                        <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200/90 p-2 flex items-center justify-center flex-shrink-0 shadow-sm relative group">
+                            <img id="img-logo-porprov"
+                                 src="images/logo-porprov.png"
                                  alt="Logo PORPROV XV Jawa Barat 2026"
                                  class="w-full h-full object-contain"
-                                 onerror="this.onerror=null;this.src='https://porprovbekasikota2026.id/media/footer/logo-porprov.png';">
+                                 onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/889/889455.png';">
+                            <label title="Pilih logo dari lokal" class="cursor-pointer opacity-0 group-hover:opacity-100 absolute inset-0 bg-slate-900/60 text-white text-[10px] font-bold flex items-center justify-center rounded-2xl transition">
+                                Ganti
+                                <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'img-logo-porprov')">
+                            </label>
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -475,13 +485,18 @@
                 <div class="project-card group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-project-type="web">
                     <div>
                         <div class="w-full h-56 bg-slate-100 relative group flex items-center justify-center p-2 border-b border-slate-100">
-                            <img src="images/rachma laundry.png"
+                            <img id="img-proj-1"
+                                 src="images/rachma laundry.png"
                                  alt="Website E-Commerce UMKM Laundry - Rachma Laundry Mart"
                                  class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800';">
                             <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
                                 Web App
                             </span>
+                            <label class="cursor-pointer absolute bottom-3 left-3 bg-white/90 hover:bg-brand-600 text-slate-700 hover:text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm transition">
+                                Ganti Gambar
+                                <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'img-proj-1')">
+                            </label>
                         </div>
                         <div class="p-6 space-y-3">
                             <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
@@ -507,13 +522,18 @@
                 <div class="project-card group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-project-type="mobile">
                     <div>
                         <div class="w-full h-56 bg-white relative group flex items-center justify-center p-4 border-b border-slate-100">
-                            <img src="images/kipk application.png"
+                            <img id="img-proj-2"
+                                 src="images/kipk application.png"
                                  alt="Aplikasi Mobile KIP Kuliah Tracker - STT NF"
                                  class="w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800';">
                             <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
                                 Aplikasi MOBILE
                             </span>
+                            <label class="cursor-pointer absolute bottom-3 left-3 bg-white/90 hover:bg-orange-500 text-slate-700 hover:text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm transition">
+                                Ganti Gambar
+                                <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'img-proj-2')">
+                            </label>
                         </div>
                         <div class="p-6 space-y-3">
                             <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
@@ -539,13 +559,18 @@
                 <div class="project-card group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-brand-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-project-type="ui">
                     <div>
                         <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-2 border-b border-slate-100">
-                            <img src="images/kai-commuter.png"
+                            <img id="img-proj-3"
+                                 src="images/kai-commuter.png"
                                  alt="Landing Page & Interface Aplikasi C-Access KAI Commuter"
                                  class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800';">
                             <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-brand-700 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 shadow-sm">
                                 Web UI / Mobile UI
                             </span>
+                            <label class="cursor-pointer absolute bottom-3 left-3 bg-white/90 hover:bg-brand-600 text-slate-700 hover:text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm transition">
+                                Ganti Gambar
+                                <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'img-proj-3')">
+                            </label>
                         </div>
                         <div class="p-6 space-y-3">
                             <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">
@@ -571,13 +596,18 @@
                 <div class="project-card group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-orange-300 transition duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg flex flex-col justify-between" data-project-type="web ui">
                     <div>
                         <div class="w-full h-56 bg-slate-50 relative group flex items-center justify-center p-2 border-b border-slate-100">
-                            <img src="images/elena-sttnf.png"
+                            <img id="img-proj-4"
+                                 src="images/elena-sttnf.png"
                                  alt="Portal E-Learning Elena STT Terpadu Nurul Fikri"
                                  class="w-full h-full object-contain object-top group-hover:scale-105 transition duration-500"
-                                 onerror="this.src='https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600'">
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800';">
                             <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full border border-orange-100 shadow-sm">
                                 Web Platform
                             </span>
+                            <label class="cursor-pointer absolute bottom-3 left-3 bg-white/90 hover:bg-orange-500 text-slate-700 hover:text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm transition">
+                                Ganti Gambar
+                                <input type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'img-proj-4')">
+                            </label>
                         </div>
                         <div class="p-6 space-y-3">
                             <h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition">
@@ -604,6 +634,17 @@
 
     <script>
         let activeProjectIndex = 0;
+
+        function previewImage(event, imgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById(imgId);
+                if (img) img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
 
         function filterProjects(type) {
             const cards = document.querySelectorAll('.project-card');
